@@ -1,15 +1,7 @@
-export function retryPromise<T>(
-  fn: () => Promise<T>,
-  attempts: number,
-  delay: number
-): Promise<T> {
-  return fn().catch((error) => {
-    if (attempts <= 1) {
-      return Promise.reject(error);
-    }
+import {
+  fetchProductCatalog,
+  fetchProductReviews,
+  fetchSalesReport
+} from "./apiSimulator";
 
-    return new Promise((resolve) => setTimeout(resolve, delay)).then(() =>
-      retryPromise(fn, attempts - 1, delay)
-    );
-  });
-}
+import { retryPromise } from "./retryPromise";
